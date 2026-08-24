@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mahjong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+SC:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/whale.png" type="image/png" />
+</head>
+<body>
+  <div class="sea" aria-hidden="true"></div>
+
+  <div id="prompt-ui" class="prompt-ui" role="dialog" aria-modal="true" aria-labelledby="prompt-title">
+    <div class="prompt-card">
+      <div class="prompt-whale">
+        <img src="assets/whale.png" alt="" width="220" height="220" />
+      </div>
+      <p class="prompt-kicker">A baleia convida-te</p>
+      <h1 id="prompt-title">Mahjong</h1>
+      <p class="prompt-lead">Casa pares iguais. Só podes tocar peças livres — sem nada por cima e com pelo menos um lado aberto.</p>
+
+      <label class="field">
+        <span>Como te chamas?</span>
+        <input id="player-name" type="text" maxlength="24" placeholder="O teu nome" autocomplete="nickname" />
+      </label>
+
+      <fieldset class="layouts">
+        <legend>Tabuleiro</legend>
+        <label class="layout-opt">
+          <input type="radio" name="layout" value="turtle" checked />
+          <span>
+            <strong>Tartaruga</strong>
+            <em>Clássico · 144 peças</em>
+          </span>
+        </label>
+        <label class="layout-opt">
+          <input type="radio" name="layout" value="pyramid" />
+          <span>
+            <strong>Pirâmide</strong>
+            <em>120 peças · mais compacto</em>
+          </span>
+        </label>
+        <label class="layout-opt">
+          <input type="radio" name="layout" value="garden" />
+          <span>
+            <strong>Jardim</strong>
+            <em>56 peças · para aquecer</em>
+          </span>
+        </label>
+      </fieldset>
+
+      <button id="btn-start" class="btn primary" type="button">Começar a jogar</button>
+    </div>
+  </div>
+
+  <header class="hud">
+    <div class="brand">
+      <img class="hud-whale" src="assets/whale.png" alt="" width="44" height="44" />
+      <div>
+        <strong>Mahjong</strong>
+        <span id="greet">Boa sorte</span>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt>Peças</dt><dd id="stat-tiles">0</dd></div>
+      <div><dt>Jogadas</dt><dd id="stat-moves">0</dd></div>
+      <div><dt>Tempo</dt><dd id="stat-time">00:00</dd></div>
+      <div><dt>Pontos</dt><dd id="stat-score">0</dd></div>
+    </dl>
+    <div class="actions">
+      <button id="btn-hint" class="btn ghost" type="button" title="Tecla H">Dica</button>
+      <button id="btn-undo" class="btn ghost" type="button" title="Tecla Z">Desfazer</button>
+      <button id="btn-shuffle" class="btn ghost" type="button">Embaralhar</button>
+      <button id="btn-help" class="btn ghost" type="button">Regras</button>
+      <button id="btn-new" class="btn" type="button">Novo jogo</button>
+    </div>
+  </header>
+
+  <main class="table">
+    <div id="board-wrap" class="board-wrap">
+      <div id="board" class="board" role="application" aria-label="Tabuleiro de Mahjong"></div>
+    </div>
+  </main>
+
+  <p id="toast" class="toast" role="status" hidden></p>
+
+  <div id="help" class="modal" hidden>
+    <div class="modal-card">
+      <h2>Como se joga</h2>
+      <ul>
+        <li>Clica em duas peças <strong>iguais</strong> para as retirar.</li>
+        <li>Uma peça está livre se não tiver outra por cima e se o lado esquerdo <em>ou</em> o direito estiver aberto.</li>
+        <li>Flores combinam com qualquer flor. Estações combinam com qualquer estação.</li>
+        <li>Sem jogadas? Embaralha as peças que restam. A dica mostra um par válido.</li>
+      </ul>
+      <p class="keys">Atalhos: <kbd>H</kbd> dica · <kbd>Z</kbd> desfazer · <kbd>Esc</kbd> anular seleção</p>
+      <button id="btn-help-close" class="btn primary" type="button">Percebi</button>
+    </div>
+  </div>
+
+  <div id="end" class="modal" hidden>
+    <div class="modal-card end-card">
+      <img src="assets/whale.png" alt="" width="120" height="120" />
+      <h2 id="end-title">Vitória</h2>
+      <p id="end-text"></p>
+      <div class="end-actions">
+        <button id="btn-again" class="btn primary" type="button">Jogar outra vez</button>
+        <button id="btn-menu" class="btn" type="button">Voltar ao início</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
