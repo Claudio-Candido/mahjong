@@ -11,6 +11,7 @@ pontuação, tempo, dicas, desfazer e embaralhar.
 
 ## Índice
 
+- [Interface](#interface)
 - [Funcionalidades](#funcionalidades)
 - [Stack tecnológica](#stack-tecnológica)
 - [Como jogar (regras)](#como-jogar-regras)
@@ -21,6 +22,18 @@ pontuação, tempo, dicas, desfazer e embaralhar.
 - [Personalização rápida](#personalização-rápida)
 - [Contribuir](#contribuir)
 - [Licença](#licença)
+
+---
+
+## Interface
+
+Ecrã inicial (nome, tabuleiro e a baleia):
+
+![Ecrã inicial](screenshots/inicio.png)
+
+Tabuleiro Tartaruga em jogo:
+
+![Tabuleiro Tartaruga](screenshots/tabuleiro.png)
 
 ---
 
@@ -122,6 +135,9 @@ mahjong/
 ├── game.js             # Regras, layouts, baralho e interação
 ├── assets/
 │   └── whale.png       # Mascote / favicon
+├── screenshots/
+│   ├── inicio.png      # Ecrã inicial
+│   └── tabuleiro.png   # Tabuleiro em jogo
 ├── LICENSE             # Licença MIT
 ├── CONTRIBUTING.md     # Como contribuir
 ├── CODE_OF_CONDUCT.md  # Código de conduta
